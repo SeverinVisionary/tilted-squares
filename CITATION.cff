@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Tilted Squares Win: complete proof and programs"
+message: "If you use this work, please cite it as below."
+type: dataset
+version: "1.0"
+authors:
+  - given-names: Hanyu
+    family-names: Yang
+    orcid: "https://orcid.org/0009-0005-0419-4070"
+abstract: >-
+  The largest square that seven unit squares can cover has side 3/2 + sqrt(2)/2, and for eight it is 1 + sqrt(2). Both best coverings, found by Trevor Green in 2000, are the only ones up to symmetry. The arguments, the programs and the text were produced by large language models (Claude, by Anthropic), directed by the author, and reviewed by such models. No person has checked the proof. It has not been peer reviewed.
+keywords:
+  - covering problems
+  - unit squares
+  - computer-assisted proof
+license:
+  - CC-BY-4.0
+  - MIT
