@@ -17,6 +17,8 @@ For the paper "Tilted Squares Win: The Largest Squares Covered by Seven and Eigh
 `./verify.sh` ends with `ALL ACCEPTED`. `./second.sh points` prints `pattern classes refuted: 17` and `19` and twice `chain ok`. The searches of the second program end with `SECOND CHECK PASSED`.
 Used with Python 3.13, numpy 2.5, scipy 1.18, python-flint 0.9 and g++ on 64-bit Linux (the C++ programs need 128-bit integers).
 
+In this folder a *pattern* is a matching in the 3 x 3 grid graph, as in section 2 of the paper.
+
 - `first/`: first program (`src/exact.cpp`, `exact/leafcheck.cpp`, the four `check_*.py`, and `exact/wellformed.py`, which refuses malformed files), and `altered.py`.
 - `second/`: second program, written separately. It shares no code with the first. Its two searches rest on the lists of Proposition 4 and on the hand-proved parts of the paper, as the first program does.
   With the environment variable `SLACK=k`, `second/points.py` accepts only if every weight inequality holds with more than `k` to spare. It accepts all files for seven tiles with `SLACK=7599` and all for eight with `SLACK=453`.

@@ -23,8 +23,6 @@
 
 This is the complete proof for the paper ``Tilted Squares Win: The Largest Squares Covered by Seven and Eight Unit Squares''. The paper has the history, the credits and an outline. This document can be read without it.
 
-Take $n$ square tiles of side 1. They may be moved and turned, may overlap and may stick out.
-
 \begin{theorem}\label{thm:main}
 \begin{enumerate}
 \item[\textup{(a)}] Seven closed unit squares can cover a square of side $s$ if and only if $s\le \frac32+\frac{\sqrt2}{2}=2.20710\ldots$
@@ -32,6 +30,8 @@ Take $n$ square tiles of side 1. They may be moved and turned, may overlap and m
 \item[\textup{(c)}] In both cases the covering of the largest square is Green's, up to the symmetries of the covered square.
 \end{enumerate}
 \end{theorem}
+
+Green's two coverings are described in Section~\ref{sec:green}.
 
 \section{The two coverings}\label{sec:green}
 
@@ -60,7 +60,7 @@ All points used are points $(i,j)\,s_0/96$ with integers $0\le i,j\le96$. They l
 \subsection{Nine points}
 The nine \emph{grid points} are $(i,j)\,s_0/2$ with $i,j\in\{0,1,2\}$. Two of them that are not neighbours are at distance at least $s_0/\sqrt2>1.56>\sqrt2$, more than the diameter of a tile. So a tile holds at most two grid points, and then two neighbours.
 
-Given a covering, assign each grid point to one tile that contains it. Since there are nine points and $n$ tiles, at least $9-n$ pairs of neighbours share a tile. The set of these pairs is the \emph{pattern} of the assignment. It is a set of disjoint edges in the $3\times3$ grid graph with $9-n$ to $4$ edges. Up to the symmetries of the square there are $7+8+3=18$ patterns for $n=7$ and $2+7+8+3=20$ for $n=8$.
+Given a covering, assign each grid point to one tile that contains it. Since there are nine points and $n$ tiles, at least $9-n$ pairs of neighbours share a tile. These pairs form a matching in the $3\times3$ grid graph, with $9-n$ to $4$ edges; we call it the \emph{matching} of the assignment. Up to the symmetries of the square there are $7+8+3=18$ matchings for $n=7$ and $2+7+8+3=20$ for $n=8$.
 
 \begin{figure}[ht]
 \centering
@@ -76,7 +76,7 @@ Given a covering, assign each grid point to one tile that contains it. Since the
   \foreach \x in {0,1,2} \foreach \y in {0,1,2} \fill (\x,\y) circle (2pt);
   \node at (1,-.55) {eight tiles};
 \end{tikzpicture}
-\caption{The two patterns that survive. A grey bar joins two grid points held by one tile; every other grid point has a tile of its own.}
+\caption{The two matchings that survive. A grey bar joins two grid points held by one tile; every other grid point has a tile of its own.}
 \label{fig:patterns}
 \end{figure}
 
@@ -91,44 +91,44 @@ Suppose we know for each tile $Q_m$ a list $L_m$ of points that it contains. The
 \end{equation}
 the tiles cannot contain all weighted points, so they do not cover the container.
 
-Both kinds of contradiction can be verified with whole numbers. Divide the angles $0\le\theta\le\pi/2$ into small cells. A tile whose angle differs by at most $d$ from the middle angle of its cell lies in the concentric square of side $\cos d+\sin d\le1+d$ at the middle angle. So it is enough to bound the weight in squares of side $1+d$ at one angle per cell. The cells are intervals of $t=\tan(\theta/2)$ with dyadic ends, so the angle at the middle of the cell has rational sine and cosine, and after scaling all rotated coordinates are integers. For a fixed angle the square can be slid until its left and its lower side each meet one of the finitely many points, which leaves finitely many positions. Rounding is always upwards, and cells are halved until \eqref{eq:weights} is reached.
+Both kinds of contradiction can be verified in integer arithmetic. Divide the angles $0\le\theta\le\pi/2$ into small cells. A tile whose angle differs by at most $d$ from the middle angle of its cell lies in the concentric square of side $\cos d+\sin d\le1+d$ at the middle angle. So it is enough to bound the weight in squares of side $1+d$ at one angle per cell. The cells are intervals of $t=\tan(\theta/2)$ with dyadic ends, so the angle at the middle of the cell has rational sine and cosine, and after scaling all rotated coordinates are integers. For a fixed angle the square can be slid until its left and its lower side each meet one of the finitely many points, which leaves finitely many positions. Rounding is always upwards, and cells are halved until \eqref{eq:weights} is reached.
 
 \begin{proposition}[computer]\label{prop:patterns}
-At side $s_0$ every pattern but one is impossible. The exceptions are shown in Figure~\ref{fig:patterns}: for $n=7$ the pairs $(0,0),(0,1)$ and $(1,2),(2,2)$; for $n=8$ the single pair of the centre and the middle of one side.
+At side $s_0$ every matching but one is impossible. The exceptions are shown in Figure~\ref{fig:patterns}: for $n=7$ the pairs $(0,0),(0,1)$ and $(1,2),(2,2)$; for $n=8$ the single pair of the centre and the middle of one side.
 \end{proposition}
 
-For $n=7$ ten of the 17 patterns are excluded outright, each by a set of weights of its own, and for $n=8$ sixteen of the 19. In four and two further patterns the weights apply after some points have been forced in the way described next, and in two and one patterns forced points alone suffice. The last pattern for $n=7$ needs a distinction of cases: one more point is chosen, and each tile that could hold it is excluded separately.
+For $n=7$ ten of the 17 matchings are excluded outright, each by a set of weights of its own, and for $n=8$ sixteen of the 19. For four and two further matchings the weights apply after some points have been forced in the way described next, and for two and one matchings forced points alone suffice. The last matching for $n=7$ needs a distinction of cases: one more point is chosen, and each tile that could hold it is excluded separately.
 
 \subsection{Forcing points one after another}
-Now take the surviving pattern, choose a further point $q$ and ask which tile contains it. Some tile does. If adding $q$ to the list $L_j$ leads to a contradiction of one of the two kinds for every $j$ except $j=m$, then $q\in Q_m$, and we may add $q$ to $L_m$. Then we continue with the longer lists.
+Now take the surviving matching, choose a further point $q$ and ask which tile contains it. Some tile does. If adding $q$ to the list $L_j$ leads to a contradiction of one of the two kinds for every $j$ except $j=m$, then $q\in Q_m$, and we may add $q$ to $L_m$. Then we continue with the longer lists.
 
 \begin{proposition}[computer]\label{prop:chain}
-Let $n$ tiles cover $[0,s_0]^2$, and suppose each tile contains the grid points given to it by the surviving pattern. For $n=7$ there are $95$ further points and for $n=8$ there are $134$, each of which lies in one particular tile known in advance. With the grid points this gives explicit lists with $104$ and $143$ points in total.
+Let $n$ tiles cover $[0,s_0]^2$, and suppose each tile contains the grid points given to it by the surviving matching. For $n=7$ there are $95$ further points and for $n=8$ there are $134$, each of which lies in one particular tile known in advance. With the grid points this gives explicit lists with $104$ and $143$ points in total.
 \end{proposition}
 
 For seven tiles the $95\cdot6=570$ exclusions consist of $60$ by weights and $510$ by geometry. For eight tiles the $134\cdot7=938$ consist of $35$ and $903$.
 
 \section{From one side to all larger ones}\label{sec:scale}
 
-The side $s_0$ can be covered, so Proposition~\ref{prop:chain} excludes nothing by itself. Its use is this.
+The side $s_0$ can be covered, so Proposition~\ref{prop:chain} excludes nothing by itself. It becomes useful through the following lemma.
 
 \begin{lemma}\label{lem:scale}
 Let $n$ tiles cover the container of side $s\ge s_0$. After a symmetry of the container and a renumbering of the tiles, tile $Q_m$ contains the points $q\,s/s_0$ for all $q$ in the list $L_m$ of Proposition~\ref{prop:chain}.
 \end{lemma}
 
 \begin{proof}
-Scale everything by $s_0/s\le1$, with the corner $(0,0)$ fixed. The scaled tiles $Q'_m$ have side at most 1 and cover $[0,s_0]^2$. Each lies in the concentric parallel unit square $\widehat Q_m$. Assign each grid point to a \emph{small} square $Q'_m$ that contains it. The larger squares $\widehat Q_m$ are tiles that cover and contain the assigned points, so by Proposition~\ref{prop:patterns} the pattern is, up to symmetry, the surviving one. Apply this symmetry and number the tiles as in Proposition~\ref{prop:chain}. Go through the points of the chain. For each $q$ choose a small square that contains it. If this were not the predicted one, the corresponding $\widehat Q_j$ would contain $q$, which the chain excludes. So $q\in Q'_m$ for the predicted $m$. Scaling back gives the claim.
+Scale everything by $s_0/s\le1$, with the corner $(0,0)$ fixed. The scaled tiles $Q'_m$ have side at most 1 and cover $[0,s_0]^2$. Each lies in the concentric parallel unit square $\widehat Q_m$. Assign each grid point to a \emph{small} square $Q'_m$ that contains it. The larger squares $\widehat Q_m$ are tiles that cover and contain the assigned points, so by Proposition~\ref{prop:patterns} the matching is, up to symmetry, the surviving one. Apply this symmetry and number the tiles as in Proposition~\ref{prop:chain}. Go through the points of the chain. For each $q$ choose a small square that contains it. If this were not the predicted one, the corresponding $\widehat Q_j$ would contain $q$, which the chain excludes. So $q\in Q'_m$ for the predicted $m$. Scaling back gives the claim.
 \end{proof}
 
 Suppose there is a covering with side $s>\sstar$. Then there is one with $\sstar<s\le s_1$, where
 \[
  s_1=2.208\ \text{ for } n=7,\qquad s_1=2.4145\ \text{ for } n=8,
 \]
-because larger squares may be replaced by smaller ones. So from now on
+because larger squares may be replaced by smaller ones. So we assume
 \begin{equation}\label{eq:range}
   \sstar\le s\le s_1 .
 \end{equation}
-From now on a \emph{covering} is a covering of a container with side $s$ in this range whose tiles are numbered so that $Q_m$ contains $q\,s/s_0$ for all $q\in L_m$. By Lemma~\ref{lem:scale} every covering becomes one of these after a symmetry and a renumbering.
+In what follows a \emph{covering} is a covering of a container with side $s$ in this range whose tiles are numbered so that $Q_m$ contains $q\,s/s_0$ for all $q\in L_m$. By Lemma~\ref{lem:scale} every covering becomes one of these after a symmetry and a renumbering.
 
 Describe a configuration by the vector $z\in\mathbb{R}^{3n+1}$ whose entries are the differences from Green's covering: two coordinates of the centre and one angle for each tile, and the side. Green's covering is $z=0$. For every $s$ in \eqref{eq:range}, a tile that contains its list has the two coordinates of its centre and its angle (modulo $90^\circ$, within $45^\circ$ of the angle in Green's covering) in explicit intervals. Together these intervals form a box $B_0\subset\mathbb{R}^{3n+1}$ that contains every covering we have to consider. For seven tiles no coordinate of a centre differs from Green's by more than $0.25$ and no angle by more than $0.36$ radians; for eight the bounds are $0.21$ and $0.18$.
 
@@ -160,16 +160,16 @@ To see this, solve for $P$ and multiply $c_3-\nu(\alpha_3)\cdot P\ge0$ by $|\sin
 
 For seven tiles these gradients have rank $22$, which is the full number $3\cdot7+1$ of unknowns, and no direction $z\neq0$ with nonnegative last entry satisfies all linearised inequalities. Green's covering is rigid already to first order, and the side cannot grow.
 
-For eight tiles the rank is $24$, one less than the number $25$ of unknowns. The missing direction is the common turn of the four tilted tiles by the same angle, each sliding along its side of the container. The reason lies at the centre, where the four tiles meet: next to the centre, several tiles compete for the same points, and Lemma~\ref{lem:contact} is silent. But one tile must hold the centre itself, and the pattern in Figure~\ref{fig:patterns} has already chosen it: it is the tile that also holds the middle of the left side. By Lemma~\ref{lem:scale} this tile contains $(s/2,s/2)$ for the true side $s$. In Green's covering the centre is a corner of that tile, so Lemma~\ref{lem:contain} contributes two more equalities. With them the rank is $25$, and again no direction with nonnegative last entry is left.
+For eight tiles the rank is $24$, one less than the number $25$ of unknowns. The missing direction is the common turn of the four tilted tiles by the same angle, each sliding along its side of the container. The reason lies at the centre, where the four tiles meet: next to the centre, several tiles compete for the same points, and Lemma~\ref{lem:contact} is silent. But one tile must hold the centre itself, and the matching in Figure~\ref{fig:patterns} has already chosen it: it is the tile that also holds the middle of the left side. By Lemma~\ref{lem:scale} this tile contains $(s/2,s/2)$ for the true side $s$. In Green's covering the centre is a corner of that tile, so Lemma~\ref{lem:contain} contributes two more equalities. With them the rank is $25$, and again no direction with nonnegative last entry is left.
 
 \section{The search and the last step}\label{sec:box}
 
-\subsection{Shrinking boxes}
+\subsection{Branch and bound}
 Let $B$ be a box with centre $z_0$, let $F_1,\ldots,F_r$ be inequalities from Section~\ref{sec:facts} that are valid in $B$, and let $\lambda_1,\ldots,\lambda_r\ge0$. For a covering $z\in B$ the mean value theorem gives gradients $J_k$, each taken at some point of $B$, with
 \begin{equation}\label{eq:mean}
  0\le\sum_k\lambda_kF_k(z)=\sum_k\lambda_kF_k(z_0)+\Bigl(\sum_k\lambda_kJ_k\Bigr)\cdot(z-z_0).
 \end{equation}
-If the right side is negative for all gradients that occur in $B$ and all $z\in B$, then $B$ contains no covering. A box is also empty if some point $(i,j)\,s/96$ of the container cannot be reached by any tile in it. If $\sum_k\lambda_kJ_k$ is close to $-e_i$, where $e_i$ is a unit vector, then adding $z_i-z_{0,i}$ on both sides gives an upper bound for $z_i$ that may be better than the one known from $B$. Lower bounds are obtained in the same way. The multipliers $\lambda_k$ come from linear programs, but nobody has to trust those: any nonnegative numbers give a valid bound, and it is checked with interval arithmetic in whole numbers, rounded outwards.
+If the right side is negative for all gradients that occur in $B$ and all $z\in B$, then $B$ contains no covering. A box is also empty if some point $(i,j)\,s/96$ of the container cannot be reached by any tile in it. If $\sum_k\lambda_kJ_k$ is close to $-e_i$, where $e_i$ is a unit vector, then adding $z_i-z_{0,i}$ on both sides gives an upper bound for $z_i$ that may be better than the one known from $B$. Lower bounds are obtained in the same way. The multipliers $\lambda_k$ come from linear programs, but nobody has to trust those: any nonnegative numbers give a valid bound, and it is checked with integer interval arithmetic and outward rounding.
 
 The search starts with $B_0$, tightens the bounds, and halves the box when no more progress is made.
 
@@ -192,7 +192,7 @@ By Lemma~\ref{lem:green} the sides $s\le\sstar$ can be covered. Let conversely a
 
 \section{The programs}\label{sec:programs}
 
-Propositions~\ref{prop:patterns}, \ref{prop:chain}, \ref{prop:box} and~\ref{prop:core} rest on certificates: the weights and the forced points, the search tree, and the multipliers. How they were found plays no role. The certificates and the programs that check them are at \url{https://github.com/SeverinVisionary/tilted-squares}. The checkers need only Python and a C++ compiler, use whole numbers throughout, and take about a minute for seven and eight tiles together on a machine with four cores. Table~\ref{tab:numbers} collects the figures.
+Propositions~\ref{prop:patterns}, \ref{prop:chain}, \ref{prop:box} and~\ref{prop:core} rest on certificates: the weights and the forced points, the search tree, and the multipliers. How they were found plays no role. The certificates and the programs that check them are at \url{https://github.com/SeverinVisionary/tilted-squares}. The checkers need only Python and a C++ compiler, use integer arithmetic throughout, and take about a minute for seven and eight tiles together on a machine with four cores. Table~\ref{tab:numbers} collects the figures.
 
 \begin{table}[ht]
 \centering
@@ -201,7 +201,7 @@ Propositions~\ref{prop:patterns}, \ref{prop:chain}, \ref{prop:box} and~\ref{prop
  & seven tiles & eight tiles\\
 \midrule
 side $s_0$ for the exclusions & 2.207 & 2.414\\
-patterns, of which excluded & 18, 17 & 20, 19\\
+matchings, of which excluded & 18, 17 & 20, 19\\
 points forced one after another & 95 & 134\\
 \quad exclusions by weights / by geometry & 60 / 510 & 35 / 903\\
 sides covered by the search & $[\sstar,2.208]$ & $[\sstar,2.4145]$\\
@@ -219,7 +219,7 @@ second program: contraction factor in its own core & 0.780 & 0.849\\
 
 In the weight arguments the difference between the two sides of \eqref{eq:weights} is at least $7600$ for seven tiles and at least $454$ for eight, with total weight about $10^6$.
 
-Each step was repeated with a second program that shares no code with the first. For Propositions~\ref{prop:patterns} and~\ref{prop:chain} the second program also uses exact arithmetic and accepts the same certificates. For the search and the core it does not use the certificate at all: it finds its own boxes, inequalities and core, and computes with floating-point numbers rounded outwards. That the two factors for seven tiles nearly agree is a coincidence, because each program chooses its own core box. Both programs for the search rest on the lists of Proposition~\ref{prop:chain} and on the arguments of Sections~\ref{sec:scale} to~\ref{sec:box}, which are proved by hand. A reader who wants to check one thing should begin with Lemma~\ref{lem:contact}.
+Each step was repeated with a second program that shares no code with the first. For Propositions~\ref{prop:patterns} and~\ref{prop:chain} the second program also uses exact arithmetic and accepts the same certificates. For the search and the core it does not use the certificate at all: it finds its own boxes, inequalities and core, and uses floating-point interval arithmetic with outward rounding. That the two factors for seven tiles nearly agree is a coincidence, because each program chooses its own core box. Both programs for the search rest on the lists of Proposition~\ref{prop:chain} and on the arguments of Sections~\ref{sec:scale} to~\ref{sec:box}, which are proved by hand. A reader who wants to check one thing should begin with Lemma~\ref{lem:contact}.
 
 As a test on a known case, the same method applied to three tiles gives $S(3)=\sqrt{(1+\sqrt5)/2}$ exactly, in agreement with~\cite{DLT}. Certificates altered on purpose, by a wrong weight, a missing branch, an exchanged tile or a side just below $\sstar$, are rejected. A script that repeats these tests is part of the programs.
 
